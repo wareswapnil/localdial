@@ -1,23 +1,12 @@
 # LocalDial 🔍
 
-<div align="center">
-  <img src="https://img.shields.io/badge/version-1.0.0-blue.svg" alt="Version">
-  <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License">
-  <img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs Welcome">
-</div>
 
-<p align="center">
-  <strong>Find Local Services Near You</strong><br>
-  A modern platform connecting users with thousands of verified local businesses
-</p>
 
----
 
 ## 📋 Table of Contents
 
 - [About](#about)
 - [Features](#features)
-- [Demo](#demo)
 - [Tech Stack](#tech-stack)
 - [Getting Started](#getting-started)
 - [Installation](#installation)
@@ -25,8 +14,7 @@
 - [Project Structure](#project-structure)
 - [API Documentation](#api-documentation)
 - [Contributing](#contributing)
-- [License](#license)
-- [Contact](#contact)
+-
 
 ---
 
@@ -70,11 +58,8 @@ LocalDial is a comprehensive local business directory platform that helps users 
 - 🔧 Repair Services
 - 💻 Web Design
 
----
 
-## 🎥 Demo
 
-[Live Demo]([https://your-demo-link.com](http://127.0.0.1:3000/frontend/vite-project/src/index.html)) |
 
 ### Screenshots
 <img width="1877" height="907" alt="Screenshot 2025-10-08 222710" src="https://github.com/user-attachments/assets/863744e6-4068-4b83-af88-60423e23a80d" />
@@ -85,13 +70,6 @@ LocalDial is a comprehensive local business directory platform that helps users 
 
 
 
-*(Add your screenshots here)*
-
-```
-Home Page → Search Results → Business Profile → Dashboard
-```
-
----
 
 ## 🛠️ Tech Stack
 
@@ -99,13 +77,13 @@ Home Page → Search Results → Business Profile → Dashboard
 - **HTML5** - Semantic markup
 - **CSS3** - Modern styling with animations
 - **JavaScript (ES6+)** - Interactive functionality
-- **[Framework]** - React/Vue/Angular (specify your choice)
+- **[Framework]** - React/Angular (specify your choice)
 
 ### Backend
-- **[Language]** - Node.js/Python/PHP
-- **[Framework]** - Express/Django/Laravel
-- **Database** - MongoDB/MySQL/PostgreSQL
-- **Authentication** - JWT/OAuth
+- **[Language]** - Node.js
+- **[Framework]** - Express
+- **Database** - MongoDB
+- **Authentication** - JWT
 
 ### Tools & Libraries
 - Git & GitHub for version control
@@ -249,12 +227,7 @@ localdial/
 https://api.localdial.com/v1
 ```
 
-### Endpoints
 
-#### Search Businesses
-```http
-GET /api/businesses/search
-```
 
 **Parameters:**
 - `query` (string) - Search term
@@ -284,7 +257,7 @@ GET /api/businesses/:id
 POST /api/businesses
 ```
 
-*(Add more endpoints as needed)*
+
 
 ---
 
@@ -314,18 +287,16 @@ If you encounter any bugs or have feature suggestions, please [create an issue](
 
 ---
 
-## 📄 License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
----
+
 
 ## 👥 Authors
 
 **Your Name**
-- GitHub: [@yourusername](https://github.com/yourusername)
-- LinkedIn: [Your LinkedIn](https://linkedin.com/in/yourprofile)
-- Email: your.email@example.com
+- GitHub: @ywareswapnil
+  
+- Email: wareswapnil2002@gmail.com
 
 ---
 
@@ -338,11 +309,8 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ---
 
-## 📞 Contact & Support
 
-- **Website**: [www.localdial.com](https://www.localdial.com)
-- **Email**: support@localdial.com
-- **Twitter**: [@localdial](https://twitter.com/localdial)
+
 
 ---
 
