@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LocalDial - Find Local Services Near You</title>
+    <link rel="stylesheet" href="style.css">
+   
+</head>
+<body>
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('loginModal')">×</button>
+            <h2 class="modal-title">Welcome Back!</h2>
+            <p class="modal-subtitle">Login to access your account</p>
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label class="form-label">Email or Phone</label>
+                    <input type="text" class="form-input" placeholder="Enter email or phone number" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-input" placeholder="Enter password" required>
+                </div>
+                <button type="submit" class="submit-btn">Login</button>
+            </form>
+            <div class="modal-footer">
+                Don't have an account? <a href="#" onclick="switchModal('loginModal', 'signupModal')">Sign Up</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="modal" id="signupModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('signupModal')">×</button>
+            <h2 class="modal-title">Create Account</h2>
+            <p class="modal-subtitle">Join LocalDial today</p>
+            <form onsubmit="handleSignup(event)">
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-input" placeholder="Enter your name" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-input" placeholder="Enter email" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Phone Number</label>
+                    <input type="tel" class="form-input" placeholder="Enter phone number" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-input" placeholder="Create password" required>
+                </div>
+                <button type="submit" class="submit-btn">Create Account</button>
+            </form>
+            <div class="modal-footer">
+                Already have an account? <a href="#" onclick="switchModal('signupModal', 'loginModal')">Login</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-top">
+            <a href="#" class="logo">
+                <span>🔍</span> LocalDial
+            </a>
+            <div class="nav-actions">
+                <a href="#" class="nav-btn" onclick="openModal('loginModal')">Login</a>
+                <a href="#" class="nav-btn primary" onclick="openModal('signupModal')">Sign Up</a>
+                <a href="#" class="nav-btn">List Your Business</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1 class="hero-title">Find Local Services Near You</h1>
+            <p class="hero-subtitle">Search from thousands of verified businesses in your area</p>
+            <div class="search-box">
+                <input type="text" class="search-input" id="serviceSearch" placeholder="What are you looking for?">
+                <input type="text" class="search-input" id="locationSearch" placeholder="Enter your location">
+                <button class="search-btn" onclick="performSearch()">🔍 Search</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories-section">
+        <h2 class="section-title">Popular Categories</h2>
+        <div class="categories-grid">
+            <div class="category-card" onclick="selectCategory('Restaurants')">
+                <div class="category-icon">🍽️</div>
+                <div class="category-name">Restaurants</div>
+            </div>
+            <div class="category-card" onclick="selectCategory('Hotels')">
+                <div class="category-icon">🏨</div>
+                <div class="category-name">Hotels</div>
+            </div>
+            <div class="category-card" onclick="selectCategory('Hospitals')">
+                <div class="category-icon">🏥</div>
+                <div class="category-name">Hospitals</div>
+            </div>
+            <div class="category-card" onclick="selectCategory('Education')">
+                <div class="category-icon">📚</div>
+                <div class="category-name">Education</div>
+            </div>
+            <div class="category-card" onclick="selectCategory('Shopping')">
+                <div class="category-icon">🛍️</div>
+                <div class="category-name">Shopping</div>
+            </div>
+            <div class="category-card" onclick="selectCategory('Salon')">
+                <div class="category-icon">💇</div>
+                <div class="category-name">Salons & Spa</div>
+            </div>
+            <div class="category-card" onclick="selectCategory('Repair')">
+                <div class="category-icon">🔧</div>
+                <div class="category-name">Repair Services</div>
+            </div>
+            <div class="category-card" onclick="selectCategory('Web Design')">
+                <div class="category-icon">💻</div>
+                <div class="category-name">Web Design</div>
+            </div>
+            <div class="category-card" onclick="selectCategory('Gym & Fitness')">
+                <div class="category-icon">💪</div>
+                <div class="category-name">Gym & Fitness</div>
+            </div>
+            <div class="category-card" onclick="selectCategory('Photography')">
+                <div class="category-icon">📸</div>
+                <div class="category-name">Photography</div>
+            </div>
+            <div class="category-card" onclick="selectCategory('Pest Control')">
+                <div class="category-icon">🐛</div>
+                <div class="category-name">Pest Control</div>
+            </div>
+            <div class="category-card" onclick="selectCategory('Plumbing')">
+                <div class="category-icon">🚰</div>
+                <div class="category-name">Plumbing</div>
+            </div>
+            <div class="category-card" onclick="selectCategory('Electronics')">
+                <div class="category-icon">📱</div>
+                <div class="category-name">Electronics</div>
+            </div>
+            <div class="category-card" onclick="selectCategory('Real Estate')">
+                <div class="category-icon">🏠</div>
+                <div class="category-name">Real Estate</div>
+            </div>
+            <div class="category-card" onclick="selectCategory('Travel')">
+                <div class="category-icon">✈️</div>
+                <div class="category-name">Travel Agency</div>
+            </div>
+            <div class="category-card" onclick="selectCategory('Grocery')">
+                <div class="category-icon">🛒</div>
+                <div class="category-name">Grocery</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Business Listings -->
+    <section class="listings-section">
+        <h2 class="section-title">Featured Businesses</h2>
+        
+        <!-- Filters -->
+        <div class="filters-bar">
+            <div class="filter-chip active" onclick="toggleFilter(this)">⭐ Top Rated</div>
+            <div class="filter-chip" onclick="toggleFilter(this)">✓ Verified</div>
+            <div class="filter-chip" onclick="toggleFilter(this)">⚡ Quick Response</div>
+            <div class="filter-chip" onclick="toggleFilter(this)">🔥 Popular</div>
+            <div class="filter-chip" onclick="toggleFilter(this)">💰 Best Price</div>
+        </div>
+
+        <!-- Business Cards -->
+        <div class="business-card">
+            <div class="business-header">
+                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&h=400&fit=crop" alt="Business" class="business-image">
+                <div class="business-info">
+                    <span class="verified">✓ Verified</span>
+                    <h3 class="business-title">TechCraft Solutions</h3>
+                    <div class="rating-box">
+                        <span class="stars">4.8 ★</span>
+                        <span class="review-count">127 Reviews</span>
+                    </div>
+                    <div class="business-details">
+                        <span class="detail-item">📍 Mumbai, Maharashtra</span>
+                        <span class="detail-item">📅 8 Years in Business</span>
+                        <span class="detail-item">⏰ Open Now</span>
+                    </div>
+                </div>
+            </div>
+            <div class="tags">
+                <span class="tag">Web Development</span>
+                <span class="tag">Mobile Apps</span>
+                <span class="tag">Digital Marketing</span>
+                <span class="tag">SEO Services</span>
+            </div>
+            <div class="action-buttons">
+                <button class="action-btn btn-call" onclick="showNumber(this, '+91 98765-43210')">📞 Show Number</button>
+                <button class="action-btn btn-whatsapp" onclick="openWhatsApp()">💬 WhatsApp</button>
+                <button class="action-btn btn-price" onclick="getPrice('TechCraft Solutions')">💰 Get Quote</button>
+            </div>
+        </div>
+
+        <div class="business-card">
+            <div class="business-header">
+                <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=400&h=400&fit=crop" alt="Business" class="business-image">
+                <div class="business-info">
+                    <span class="verified">✓ Verified</span>
+                    <h3 class="business-title">Digital Dreams Agency</h3>
+                    <div class="rating-box">
+                        <span class="stars">4.9 ★</span>
+                        <span class="review-count">203 Reviews</span>
+                    </div>
+                    <div class="business-details">
+                        <span class="detail-item">📍 Pune, Maharashtra</span>
+                        <span class="detail-item">📅 5 Years in Business</span>
+                        <span class="detail-item">⏰ Open Now</span>
+                    </div>
+                </div>
+            </div>
+            <div class="tags">
+                <span class="tag">E-commerce</span>
+                <span class="tag">UI/UX Design</span>
+                <span class="tag">Branding</span>
+                <span class="tag">Content Writing</span>
+            </div>
+            <div class="action-buttons">
+                <button class="action-btn btn-call" onclick="showNumber(this, '+91 98765-54321')">📞 Show Number</button>
+                <button class="action-btn btn-whatsapp" onclick="openWhatsApp()">💬 WhatsApp</button>
+                <button class="action-btn btn-price" onclick="getPrice('Digital Dreams Agency')">💰 Get Quote</button>
+            </div>
+        </div>
+
+        <div class="business-card">
+            <div class="business-header">
+                <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=400&h=400&fit=crop" alt="Business" class="business-image">
+                <div class="business-info">
+                    <span class="verified">✓ Verified</span>
+                    <h3 class="business-title">WebMasters Pro</h3>
+                    <div class="rating-box">
+                        <span class="stars">4.7 ★</span>
+                        <span class="review-count">89 Reviews</span>
+                    </div>
+                    <div class="business-details">
+                        <span class="detail-item">📍 Bangalore, Karnataka</span>
+                        <span class="detail-item">📅 12 Years in Business</span>
+                        <span class="detail-item">⏰ Open Now</span>
+                    </div>
+                </div>
+            </div>
+            <div class="tags">
+                <span class="tag">Custom Software</span>
+                <span class="tag">Cloud Solutions</span>
+                <span class="tag">API Development</span>
+                <span class="tag">DevOps</span>
+            </div>
+            <div class="action-buttons">
+                <button class="action-btn btn-call" onclick="showNumber(this, '+91 98765-67890')">📞 Show Number</button>
+                <button class="action-btn btn-whatsapp" onclick="openWhatsApp()">💬 WhatsApp</button>
+                <button class="action-btn btn-price" onclick="getPrice('WebMasters Pro')">💰 Get Quote</button>
+            </div>
+        </div>
+
+        <div class="business-card">
+            <div class="business-header">
+                <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400&h=400&fit=crop" alt="Restaurant" class="business-image">
+                <div class="business-info">
+                    <span class="verified">✓ Verified</span>
+                    <h3 class="business-title">Spice Garden Restaurant</h3>
+                    <div class="rating-box">
+                        <span class="stars">4.6 ★</span>
+                        <span class="review-count">342 Reviews</span>
+                    </div>
+                    <div class="business-details">
+                        <span class="detail-item">📍 Delhi</span>
+                        <span class="detail-item">📅 15 Years in Business</span>
+                        <span class="detail-item">⏰ Open Now</span>
+                    </div>
+                </div>
+            </div>
+            <div class="tags">
+                <span class="tag">North Indian</span>
+                <span class="tag">Chinese</span>
+                <span class="tag">Fine Dining</span>
+                <span class="tag">Home Delivery</span>
+            </div>
+            <div class="action-buttons">
+                <button class="action-btn btn-call" onclick="showNumber(this, '+91 98765-11111')">📞 Show Number</button>
+                <button class="action-btn btn-whatsapp" onclick="openWhatsApp()">💬 WhatsApp</button>
+                <button class="action-btn btn-price" onclick="getPrice('Spice Garden Restaurant')">💰 Book Table</button>
+            </div>
+        </div>
+
+        <div class="business-card">
+            <div class="business-header">
+                <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=400&h=400&fit=crop" alt="Hotel" class="business-image">
+                <div class="business-info">
+                    <span class="verified">✓ Verified</span>
+                    <h3 class="business-title">Grand Plaza Hotel</h3>
+                    <div class="rating-box">
+                        <span class="stars">4.8 ★</span>
+                        <span class="review-count">567 Reviews</span>
+                    </div>
+                    <div class="business-details">
+                        <span class="detail-item">📍 Mumbai, Maharashtra</span>
+                        <span class="detail-item">📅 20 Years in Business</span>
+                        <span class="detail-item">⏰ 24/7 Open</span>
+                    </div>
+                </div>
+            </div>
+            <div class="tags">
+                <span class="tag">Luxury Rooms</span>
+                <span class="tag">Conference Hall</span>
+                <span class="tag">Swimming Pool</span>
+                <span class="tag">Spa & Wellness</span>
+            </div>
+            <div class="action-buttons">
+                <button class="action-btn btn-call" onclick="showNumber(this, '+91 98765-22222')">📞 Show Number</button>
+                <button class="action-btn btn-whatsapp" onclick="openWhatsApp()">💬 WhatsApp</button>
+                <button class="action-btn btn-price" onclick="getPrice('Grand Plaza Hotel')">💰 Check Availability</button>
+            </div>
+        </div>
+
+        <div class="business-card">
+            <div class="business-header">
+                <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=400&h=400&fit=crop" alt="Gym" class="business-image">
+                <div class="business-info">
+                    <span class="verified">✓ Verified</span>
+                    <h3 class="business-title">FitZone Gym & Fitness</h3>
+                    <div class="rating-box">
+                        <span class="stars">4.7 ★</span>
+                        <span class="review-count">234 Reviews</span>
+                    </div>
+                    <div class="business-details">
+                        <span class="detail-item">📍 Chennai, Tamil Nadu</span>
+                        <span class="detail-item">📅 6 Years in Business</span>
+                        <span class="detail-item">⏰ 6 AM - 11 PM</span>
+                    </div>
+                </div>
+            </div>
+            <div class="tags">
+                <span class="tag">Personal Training</span>
+                <span class="tag">Cardio Equipment</span>
+                <span class="tag">Yoga Classes</span>
+                <span class="tag">Zumba</span>
+            </div>
+            <div class="action-buttons">
+                <button class="action-btn btn-call" onclick="showNumber(this, '+91 98765-33333')">📞 Show Number</button>
+                <button class="action-btn btn-whatsapp" onclick="openWhatsApp()">💬 WhatsApp</button>
+                <button class="action-btn btn-price" onclick="getPrice('FitZone Gym')">💰 Membership Plans</button>
+            </div>
+        </div>
+
+        <div class="business-card">
+            <div class="business-header">
+                <img src="https://content.jdmagicbox.com/v2/comp/bangalore/m6/080pxx80.xx80.220421104036.r6m6/catalogue/v-unisex-salon-and-spa-bangalore-mbvw1lzf3f.jpg" alt="Salon" class="business-image">
+                <div class="business-info">
+                    <span class="verified">✓ Verified</span>
+                    <h3 class="business-title">Glamour Studio Salon & Spa</h3>
+                    <div class="rating-box">
+                        <span class="stars">4.9 ★</span>
+                        <span class="review-count">456 Reviews</span>
+                    </div>
+                    <div class="business-details">
+                        <span class="detail-item">📍 Hyderabad, Telangana</span>
+                        <span class="detail-item">📅 8 Years in Business</span>
+                        <span class="detail-item">⏰ 10 AM - 9 PM</span>
+                    </div>
+                </div>
+            </div>
+            <div class="tags">
+                <span class="tag">Hair Styling</span>
+                <span class="tag">Bridal Makeup</span>
+                <span class="tag">Spa Services</span>
+                <span class="tag">Nail Art</span>
+            </div>
+            <div class="action-buttons">
+                <button class="action-btn btn-call" onclick="showNumber(this, '+91 98765-44444')">📞 Show Number</button>
+                <button class="action-btn btn-whatsapp" onclick="openWhatsApp()">💬 WhatsApp</button>
+                <button class="action-btn btn-price" onclick="getPrice('Glamour Studio')">💰 Book Appointment</button>
+            </div>
+        </div>
+
+        <div class="business-card">
+            <div class="business-header">
+                <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=400&h=400&fit=crop" alt="Photography" class="business-image">
+                <div class="business-info">
+                    <span class="verified">✓ Verified</span>
+                    <h3 class="business-title">PixelPerfect Photography</h3>
+                    <div class="rating-box">
+                        <span class="stars">4.8 ★</span>
+                        <span class="review-count">198 Reviews</span>
+                    </div>
+                    <div class="business-details">
+                        <span class="detail-item">📍 Jaipur, Rajasthan</span>
+                        <span class="detail-item">📅 10 Years in Business</span>
+                        <span class="detail-item">⏰ By Appointment</span>
+                    </div>
+                </div>
+            </div>
+            <div class="tags">
+                <span class="tag">Wedding Photography</span>
+                <span class="tag">Pre-Wedding Shoots</span>
+                <span class="tag">Event Coverage</span>
+                <span class="tag">Drone Videography</span>
+            </div>
+            <div class="action-buttons">
+                <button class="action-btn btn-call" onclick="showNumber(this, '+91 98765-55555')">📞 Show Number</button>
+                <button class="action-btn btn-whatsapp" onclick="openWhatsApp()">💬 WhatsApp</button>
+                <button class="action-btn btn-price" onclick="getPrice('PixelPerfect Photography')">💰 Get Package</button>
+            </div>
+        </div>
+
+        <div class="business-card">
+            <div class="business-header">
+                <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=400&h=400&fit=crop" alt="Real Estate" class="business-image">
+                <div class="business-info">
+                    <span class="verified">✓ Verified</span>
+                    <h3 class="business-title">Prime Properties Real Estate</h3>
+                    <div class="rating-box">
+                        <span class="stars">4.6 ★</span>
+                        <span class="review-count">289 Reviews</span>
+                    </div>
+                    <div class="business-details">
+                        <span class="detail-item">📍 Gurgaon, Haryana</span>
+                        <span class="detail-item">📅 14 Years in Business</span>
+                        <span class="detail-item">⏰ 9 AM - 7 PM</span>
+                    </div>
+                </div>
+            </div>
+            <div class="tags">
+                <span class="tag">Residential</span>
+                <span class="tag">Commercial</span>
+                <span class="tag">Rental Services</span>
+                <span class="tag">Property Consultation</span>
+            </div>
+            <div class="action-buttons">
+                <button class="action-btn btn-call" onclick="showNumber(this, '+91 98765-66666')">📞 Show Number</button>
+                <button class="action-btn btn-whatsapp" onclick="openWhatsApp()">💬 WhatsApp</button>
+                <button class="action-btn btn-price" onclick="getPrice('Prime Properties')">💰 View Properties</button>
+            </div>
+        </div>
+
+        <div class="business-card">
+            <div class="business-header">
+                <img src="https://images.unsplash.com/photo-1585421514738-01798e348b17?w=400&h=400&fit=crop" alt="Electronics" class="business-image">
+                <div class="business-info">
+                    <span class="verified">✓ Verified</span>
+                    <h3 class="business-title">TechHub Electronics Store</h3>
+                    <div class="rating-box">
+                        <span class="stars">4.7 ★</span>
+                        <span class="review-count">512 Reviews</span>
+                    </div>
+                    <div class="business-details">
+                        <span class="detail-item">📍 Kolkata, West Bengal</span>
+                        <span class="detail-item">📅 18 Years in Business</span>
+                        <span class="detail-item">⏰ 10 AM - 9 PM</span>
+                    </div>
+                </div>
+            </div>
+            <div class="tags">
+                <span class="tag">Mobile Phones</span>
+                <span class="tag">Laptops</span>
+                <span class="tag">Home Appliances</span>
+                <span class="tag">Cameras</span>
+            </div>
+            <div class="action-buttons">
+                <button class="action-btn btn-call" onclick="showNumber(this, '+91 98765-77777')">📞 Show Number</button>
+                <button class="action-btn btn-whatsapp" onclick="openWhatsApp()">💬 WhatsApp</button>
+                <button class="action-btn btn-price" onclick="getPrice('TechHub Electronics')">💰 Get Deals</button>
+            </div>
+        </div>
+
+        <div class="business-card">
+            <div class="business-header">
+                <img src="https://images.unsplash.com/photo-1607827448387-a67db1383b59?w=400&h=400&fit=crop" alt="Plumbing" class="business-image">
+                <div class="business-info">
+                    <span class="verified">✓ Verified</span>
+                    <h3 class="business-title">QuickFix Plumbing Services</h3>
+                    <div class="rating-box">
+                        <span class="stars">4.8 ★</span>
+                        <span class="review-count">176 Reviews</span>
+                    </div>
+                    <div class="business-details">
+                        <span class="detail-item">📍 Ahmedabad, Gujarat</span>
+                        <span class="detail-item">📅 9 Years in Business</span>
+                        <span class="detail-item">⏰ 24/7 Emergency</span>
+                    </div>
+                </div>
+            </div>
+            <div class="tags">
+                <span class="tag">Pipe Repair</span>
+                <span class="tag">Bathroom Fitting</span>
+                <span class="tag">Water Tank Cleaning</span>
+                <span class="tag">Leak Detection</span>
+            </div>
+            <div class="action-buttons">
+                <button class="action-btn btn-call" onclick="showNumber(this, '+91 98765-88888')">📞 Show Number</button>
+                <button class="action-btn btn-whatsapp" onclick="openWhatsApp()">💬 WhatsApp</button>
+                <button class="action-btn btn-price" onclick="getPrice('QuickFix Plumbing')">💰 Book Service</button>
+            </div>
+        </div>
+
+        <div class="business-card">
+            <div class="business-header">
+                <img src="https://images.unsplash.com/photo-1488085061387-422e29b40080?w=400&h=400&fit=crop" alt="Travel" class="business-image">
+                <div class="business-info">
+                    <span class="verified">✓ Verified</span>
+                    <h3 class="business-title">WanderLust Travel Agency</h3>
+                    <div class="rating-box">
+                        <span class="stars">4.9 ★</span>
+                        <span class="review-count">423 Reviews</span>
+                    </div>
+                    <div class="business-details">
+                        <span class="detail-item">📍 Goa</span>
+                        <span class="detail-item">📅 12 Years in Business</span>
+                        <span class="detail-item">⏰ 9 AM - 8 PM</span>
+                    </div>
+                </div>
+            </div>
+            <div class="tags">
+                <span class="tag">Tour Packages</span>
+                <span class="tag">Flight Booking</span>
+                <span class="tag">Hotel Reservations</span>
+                <span class="tag">Visa Assistance</span>
+            </div>
+            <div class="action-buttons">
+                <button class="action-btn btn-call" onclick="showNumber(this, '+91 98765-99999')">📞 Show Number</button>
+                <button class="action-btn btn-whatsapp" onclick="openWhatsApp()">💬 WhatsApp</button>
+                <button class="action-btn btn-price" onclick="getPrice('WanderLust Travel')">💰 Plan Your Trip</button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Toast Notification
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `
+                <span style="font-size: 20px">${type === 'success' ? '✓' : '✕'}</span>
+                <span>${message}</span>
+            `;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        // Modal Functions
+        function openModal(modalId) {
+            event.preventDefault();
+            document.getElementById(modalId).classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        function switchModal(closeId, openId) {
+            event.preventDefault();
+            closeModal(closeId);
+            setTimeout(() => openModal(openId), 200);
+        }
+
+        // Form Handlers
+        function handleLogin(e) {
+            e.preventDefault();
+            closeModal('loginModal');
+            showToast('Login successful! Welcome back!');
+        }
+
+        function handleSignup(e) {
+            e.preventDefault();
+            closeModal('signupModal');
+            showToast('Account created successfully!');
+        }
+
+        // Search
+        function performSearch() {
+            const service = document.getElementById('serviceSearch').value;
+            const location = document.getElementById('locationSearch').value;
+            if (service && location) {
+                showToast(`Searching for ${service} in ${location}...`);
+            } else {
+                showToast('Please enter both service and location', 'error');
+            }
+        }
+
+        // Category Selection
+        function selectCategory(category) {
+            showToast(`Showing ${category} businesses...`);
+        }
+
+        // Filter Toggle
+        function toggleFilter(element) {
+            element.classList.toggle('active');
+        }
+
+        // Business Actions
+        function showNumber(btn, number) {
+            btn.textContent = `📞 ${number}`;
+            btn.style.background = '#059669';
+            showToast('Phone number revealed!');
+        }
+
+        function openWhatsApp() {
+            showToast('Opening WhatsApp...');
+        }
+
+        function getPrice(businessName) {
+            showToast(`Quote request sent to ${businessName}!`);
+        }
+
+        // Close modal on outside click
+        window.onclick = function(e) {
+            if (e.target.classList.contains('modal')) {
+                e.target.classList.remove('active');
+            }
+        }
+
+        // Enter key for search
+        document.getElementById('serviceSearch').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') performSearch();
+        });
+        document.getElementById('locationSearch').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') performSearch();
+        });
+    </script>
+</body>
+</html>
